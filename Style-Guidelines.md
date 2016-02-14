@@ -55,44 +55,50 @@ space between the exclamation mark and the start of the comment text.
 A license notice, like the one below, should be placed at the top of all source files.
 ```fortran
 !
-!  Copyright (c) 2014-2015, Chris MacMackin
-!  This file is part of the FIAT project
-!
 !  <filename>
+!  This file is part of FIAT.
 !
+!  Copyright 2016 Christopher MacMackin <cmacmackin@gmail.com>
+!  
 !  This program is free software; you can redistribute it and/or modify
-!  it under the terms of the GNU General Public License as published by
-!  the Free Software Foundation; either version 3 of the License, or
-!  (at your option) any later version.
+!  it under the terms of the GNU Lesser General Public License as
+!  published by the Free Software Foundation; either version 3 of the 
+!  License, or (at your option) any later version.
 !  
 !  This program is distributed in the hope that it will be useful,
 !  but WITHOUT ANY WARRANTY; without even the implied warranty of
 !  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
-!  GNU General Public License for more details.
+!  GNU Lesser General Public License for more details.
 !  
-!  You should have received a copy of the GNU General Public License
-!  along with this program; if not, write to the Free Software
+!  You should have received a copy of the GNU Lesser General Public
+!  License along with this program; if not, write to the Free Software
 !  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston,
 !  MA 02110-1301, USA.
 !  
-
 ```
 
 Please add inline documentation to the code that can be parsed by [FORD](https://github.com/cmacmackin/ford).
-The default characters for documentation comments should be used. Please place comments
-_after_ the start of whatever is being documented, using the 
-[alternative docmark](https://github.com/cmacmackin/ford/wiki/Project-File-Options#docmark_alt).
+The default characters for documentation comments should be used. Please place documentation comments
+_after_ the start of whatever is being documented, using the default
+[alternative docmark](https://github.com/cmacmackin/ford/wiki/Project-File-Options#docmark_alt). 
+The default [normal docmark](https://github.com/cmacmackin/ford/wiki/Project-File-Options#docmark)
+may be used if the the documentation is an inline comment or a comment only one line long.
 For modules, procedures, generic interfaces to module procedures, types, and programs, please
 specify [metadata](https://github.com/cmacmackin/ford/wiki/Documentation-Meta-Data) for the author
 and date originally written. For modules and programs please also add metadata specifying that the
-license is GPLv3.
+license is LGPLv3.
 
 Documentation _must_ be provided for all of the following: modules, types, procedures, dummy arguments,
 programs, and generic interfaces. In most cases documentation should also be provided for variables
 (including components of a derived type), although it need only be a few words. For type-bound procedures,
 documentation must be provided within the procedure itself, but does not necessarily have to be at the
-binding withing the type declaration. Abstract interfaces generally need not be documented, while interfaces
+binding within the type declaration. Abstract interfaces generally need not be documented, while interfaces
 which are non-generic and non-abstract should not be used.
+
+In documentation blocks, the metadata should be aligned. This means that there should be one space between
+the (alternative) docmark and the first line of metadata and two spaces between the comment character and
+each subsequent line of metadata. The body of the documentation should be separated from the comment
+character by one space only.
 
 ##Naming Conventions
 Names should be descriptive, especially for publicly visible entities. Underscores should be used to
@@ -110,5 +116,16 @@ Modules names should be appended by `_mod` and should express whatever derived t
 For example, `node_mod`, `linked_list_mod`, etc.
 
 ###Derived Types
-Type names which would otherwise be a single word in length should be appended by `_type`. Otherwise, the
-suffix is unnecessary.
+Type names should be as short as possible whilst remaining descriptive. Do _not_ append the suffix `_type`
+to the name. Type-bound procedures should contain an action verb if they are in any way altering the state of
+a derived type, but those which simply provide information on the derived type need not.
+
+###Procedures
+Generally, procedures should begin with an action verb. One exception to this is private procedures which are then bound to a type. If this is the implementation of an inherited deferred procedure or is overriding an
+inherited procedure then the name should take the form `type-name_binding-name`. If the procedure is part of
+a generic interface, either as in the form of an interface block or a type-bound procedure, then its name
+should take the form `generic-name_distinguishing-feature`. For example, an interface named `convert_to_mks` 
+which provides a function able to accept different kinds of real values may have implementations named 
+`convert_to_mks_r4`, `convert_to_mks_r8`, and `convert_to_mks_r16`.
+
+
