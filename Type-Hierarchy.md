@@ -29,8 +29,8 @@ The following type-hierarchy is propose, where italics indicate and abstract typ
         - static_set
 
 Once this initial set of data structures has been implemented, thought might be put into
-implementing graph and tree types. Outside of this hierarchy, there will also be an iterator type.
-The container type, as well as descendant types for all of the intrinsic types and for these derived
+implementing graph and tree types. Outside of this hierarchy, there will also be an [iterator](#iterator) type.
+The container type, as well as descendant of it capable of holding all of the intrinsic types and these derived
 types, will be needed as well. Finally, various helper types, such as nodes, will be needed.
 
 ##Methods
@@ -112,3 +112,8 @@ written in UML-style syntax.
 - get(in key: class(*)): array_list
 - remove_value(in key: class(*), in value: class(*))
 - update(in map2: multimap)
+
+###iterator
+- has_next(): logical
+- next(): container
+- reset()
