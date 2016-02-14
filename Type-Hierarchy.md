@@ -2,31 +2,113 @@
 
 The following type-hierarchy is propose, where italics indicate and abstract type.
 
-- _iterable_
-  - _countable_
-    - _ordered_
+- [_iterable_](#iterable)
+  - [_countable_](#countable)
+    - [_ordered_](#ordered)
       - _queue_
-        - _deque_
-          - _list_
+        - [_deque_](#deque)
+          - [_list_](#list)
             - linked_list
             - array_list
           - linked_deque
         - linked_queue
       - stack
-      - _data_set_
-        - _dynamic_set_
+      - [_data_set_](#data_set)
+        - [_dynamic_set_](#dynamic_set)
           - tree_set
-            - tree_multiset
+            - [tree_multiset](#tree_multiset)
           - hash_set
-            - hash_multiset
-        - _abstract_map_
-          - _map_
+            - [hash_multiset](#hash_multiset)
+        - [_abstract_map_](#abstract_map)
+          - [_map_](#map)
             - tree_map
             - hash_map
-          - _multimap_
+          - [_multimap_](#multimap)
             - tree_multimap
             - hash_multimap
         - static_set
 
 Once this initial set of data structures has been implemented, thought might be put into
-implementing graph and tree types.
+implementing graph and tree types. Outside of this hierarchy, there will also be an iterator type.
+The container type, as well as descendant types for all of the intrinsic types and for these derived
+types, will be needed as well. Finally, various helper types, such as nodes, will be needed.
+
+##Methods
+The methods for each derived type (excluding those which are inherited or simply implementation of
+inherited deferred methods) is provided below. If a type is not listed, it indicates that all of its
+methods are inherited or implementations of deferred methods. Method signatures are
+written in UML-style syntax.
+
+###iterable
+- iter(): iterator
+
+###countable
+- size(): integer
+
+###ordered
+- push(in value:class(*))
+- pop(): container
+- peek(): container
+- extend(in values: class(*), dimension(*))
+- extend(in values: iterator)
+- concat(in val2: ordered): ordered
+- clear()
+
+###deque
+- pushleft(in value: class(*))
+- pushright(in value: class(*))
+- popleft(): container
+- popright(): container
+- peekleft(): container
+- peekright(): container
+
+###list
+- append(in value: class(*))
+- get(in element: integer): container
+- set(in element: integer, in value: class(*))
+
+###data_set
+- union(in set2: data_set): data_set
+- intersection(in set2: data_set): data_set
+- difference(in set2: data_set): data_set
+- subset(in set2: data_set): logical
+- has(in value: class(*)): logical
+- is_empty(): logical
+- is_equal(in rhs: data_set): logical
+- peek(): container
+- filter(in test: procedure): abstract_set
+- enumerate(): array_list
+- min(in comparison: procedure): container
+- max(in comparison: procedure): container
+- nearest(in value: class(*), in subtraction: procedure): container_type
+- sum(in addition: procedure): container
+
+###dynamic_set
+- add(in key: class(*))
+- add(in keys: class(*), dimension(*))
+- add(in keys: iterator)
+- remove(in key: class(*))
+- remove(in keys: class(*), dimension(*))
+- remove(in keys: iterator)
+- pop(): container
+- clear()
+
+###tree_multiset
+- get(in key: class(*)): integer
+
+###hash_multiset
+- get(in key: class(*)): integer
+
+###abstract_map
+- keys(): array_list
+- values(): array_list
+- set(in key: class(*), in value: class(*))
+
+###map
+- get(in key: class(*)): container
+- update(in map2: map)
+
+###multimap
+- get(in key: class(*)): array_list
+- remove_value(in key: class(*), in value: class(*))
+- update(in map2: multimap)
