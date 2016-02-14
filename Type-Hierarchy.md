@@ -39,33 +39,13 @@ inherited deferred methods) is provided below. If a type is not listed, it indic
 methods are inherited or implementations of deferred methods. Method signatures are
 written in UML-style syntax.
 
-###iterable
-- iter(): iterator
+###abstract_map
+- keys(): array_list
+- values(): array_list
+- set(in key: class(*), in value: class(*))
 
 ###countable
 - size(): integer
-
-###ordered
-- push(in value:class(*))
-- pop(): container
-- peek(): container
-- extend(in values: class(*), dimension(*))
-- extend(in values: iterator)
-- concat(in val2: ordered): ordered
-- clear()
-
-###deque
-- pushleft(in value: class(*))
-- pushright(in value: class(*))
-- popleft(): container
-- popright(): container
-- peekleft(): container
-- peekright(): container
-
-###list
-- append(in value: class(*))
-- get(in element: integer): container
-- set(in element: integer, in value: class(*))
 
 ###data_set
 - union(in set2: data_set): data_set
@@ -83,6 +63,14 @@ written in UML-style syntax.
 - nearest(in value: class(*), in subtraction: procedure): container_type
 - sum(in addition: procedure): container
 
+###deque
+- pushleft(in value: class(*))
+- pushright(in value: class(*))
+- popleft(): container
+- popright(): container
+- peekleft(): container
+- peekright(): container
+
 ###dynamic_set
 - add(in key: class(*))
 - add(in keys: class(*), dimension(*))
@@ -93,16 +81,21 @@ written in UML-style syntax.
 - pop(): container
 - clear()
 
-###tree_multiset
-- get(in key: class(*)): integer
-
 ###hash_multiset
 - get(in key: class(*)): integer
 
-###abstract_map
-- keys(): array_list
-- values(): array_list
-- set(in key: class(*), in value: class(*))
+###iterable
+- iter(): iterator
+
+###iterator
+- has_next(): logical
+- next(): container
+- reset()
+
+###list
+- append(in value: class(*))
+- get(in element: integer): container
+- set(in element: integer, in value: class(*))
 
 ###map
 - get(in key: class(*)): container
@@ -113,7 +106,14 @@ written in UML-style syntax.
 - remove_value(in key: class(*), in value: class(*))
 - update(in map2: multimap)
 
-###iterator
-- has_next(): logical
-- next(): container
-- reset()
+###ordered
+- push(in value:class(*))
+- pop(): container
+- peek(): container
+- extend(in values: class(*), dimension(*))
+- extend(in values: iterator)
+- concat(in val2: ordered): ordered
+- clear()
+
+###tree_multiset
+- get(in key: class(*)): integer
