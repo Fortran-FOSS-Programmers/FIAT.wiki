@@ -10,9 +10,7 @@ type should be private and should only be made available through getter and sett
 
 As a rule of thumb, there should only be one derived type per module. An example of where an exception
 could be made can be seen in the 
-[container_mod.f90](https://github.com/cmacmackin/PolyCon/blob/master/src/container_mod.f90) file of
-the [PolyCon](https://github.com/cmacmackin/PolyCon/) library. However, it is unlikely that any such case
-will occur in FIAT.
+[container.f90](https://github.com/Fortran-FOSS-Programmers/FIAT/blob/master/src/container.f90) file. However, it is unlikely that any other such case will occur in FIAT.
 
 All source code (with the obvious exception of strings and comments) should be lower case. Lines should be
 no more than 100 characters in length. Any continued line should be indented, although the exact level of
