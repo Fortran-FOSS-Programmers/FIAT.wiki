@@ -1,4 +1,4 @@
-FIAT is to be written using test-driven development (TTD). This means that code should be written in
+FIAT is to be written using test-driven development (TDD). This means that code should be written in
 the following order:
 
 1. Write the signature of the public procedures in a module. Public, here, may include private procedures
