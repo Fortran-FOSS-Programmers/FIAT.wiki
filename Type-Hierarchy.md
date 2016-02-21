@@ -16,9 +16,10 @@ The following type-hierarchy is propose, where italics indicate and abstract typ
     - [_data_set_](#data_set)
       - [_dynamic_set_](#dynamic_set)
         - tree_set
-          - [tree_multiset](#tree_multiset)
         - hash_set
-          - [hash_multiset](#hash_multiset)
+        - [_multiset_](#multiset)
+          - hash_multiset
+          - tree_multiset
       - [_abstract_map_](#abstract_map)
         - [_map_](#map)
           - tree_map
@@ -43,6 +44,8 @@ written in UML-style syntax.
 - keys(): array_list
 - values(): array_list
 - set(in key: class(*), in value: class(*))
+- key_type(): class(container)
+- value_type(): class(container)
 
 ###countable
 - size(): integer
@@ -81,17 +84,15 @@ written in UML-style syntax.
 - pop(): container
 - clear()
 
-###hash_multiset
-- get(in key: class(*)): integer
-
 ###iterable
 - iter(): iterator
-- container_prototype(): class(container)
+- contents_type(): class(container)
 
 ###iterator
 - has_next(): logical
 - next(): container
 - reset()
+- container_prototype(): class(container)
 
 ###list
 - append(in value: class(*))
@@ -122,6 +123,9 @@ written in UML-style syntax.
 - remove_value(in key: class(*), in value: class(*))
 - update(in map2: multimap)
 
+###multiset
+- get(in key: class(*)): integer
+
 ###ordered
 - push(in value:class(*))
 - pop(): container
@@ -131,5 +135,3 @@ written in UML-style syntax.
 - concat(in val2: ordered): ordered
 - clear()
 
-###tree_multiset
-- get(in key: class(*)): integer
