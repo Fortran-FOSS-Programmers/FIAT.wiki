@@ -13,20 +13,20 @@ The following type-hierarchy is propose, where italics indicate and abstract typ
           - linked_deque
         - linked_queue
       - stack
-      - [_data_set_](#data_set)
-        - [_dynamic_set_](#dynamic_set)
-          - tree_set
-            - [tree_multiset](#tree_multiset)
-          - hash_set
-            - [hash_multiset](#hash_multiset)
-        - [_abstract_map_](#abstract_map)
-          - [_map_](#map)
-            - tree_map
-            - hash_map
-          - [_multimap_](#multimap)
-            - tree_multimap
-            - hash_multimap
-        - static_set
+    - [_data_set_](#data_set)
+      - [_dynamic_set_](#dynamic_set)
+        - tree_set
+          - [tree_multiset](#tree_multiset)
+        - hash_set
+          - [hash_multiset](#hash_multiset)
+      - [_abstract_map_](#abstract_map)
+        - [_map_](#map)
+          - tree_map
+          - hash_map
+        - [_multimap_](#multimap)
+          - tree_multimap
+          - hash_multimap
+      - static_set
 
 Once this initial set of data structures has been implemented, thought might be put into
 implementing graph and tree types. Outside of this hierarchy, there will also be an [iterator](#iterator) type.
@@ -86,6 +86,7 @@ written in UML-style syntax.
 
 ###iterable
 - iter(): iterator
+- container_prototype(): class(container)
 
 ###iterator
 - has_next(): logical
@@ -96,6 +97,21 @@ written in UML-style syntax.
 - append(in value: class(*))
 - get(in element: integer): container
 - set(in element: integer, in value: class(*))
+- get_index(in value: class(*)): integer
+- get_last_index(in value: class(*)): integer
+- slice(in start: integer, in end: integer): list
+- foreach(in action: procedure)
+- insert(in position: integer, in value: class(*))
+- remove(in value: class(*))
+- remove_all(in value: class(*))
+- delete(in element: integer)
+- has(in value: class(*)): logical
+- sort(in comparison: procedure)
+- min(in comparison: procedure): container
+- max(in comparison: procedure): container
+- nearest(in value: class(*), in subtraction: procedure): container_type
+- sum(in addition: procedure): container
+- filter(in test: procedure): list
 
 ###map
 - get(in key: class(*)): container
