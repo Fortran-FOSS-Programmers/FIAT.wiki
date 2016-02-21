@@ -100,12 +100,14 @@ written in UML-style syntax.
 - set(in element: integer, in value: class(*))
 - get_index(in value: class(*)): integer
 - get_last_index(in value: class(*)): integer
-- slice(in start: integer, in end: integer): list
+- slice(in start_element: integer, in end_element: integer): list
 - foreach(in action: procedure)
 - insert(in position: integer, in value: class(*))
 - remove(in value: class(*))
 - remove_all(in value: class(*))
 - delete(in element: integer)
+- delete(in elements: integer, dimension(*))
+- delete(in start_element: integer, in end_element: integer)
 - has(in value: class(*)): logical
 - sort(in comparison: procedure)
 - min(in comparison: procedure): container
