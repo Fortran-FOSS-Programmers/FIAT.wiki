@@ -98,6 +98,7 @@ written in UML-style syntax.
 - append(in value: class(*))
 - get(in element: integer): container
 - set(in element: integer, in value: class(*))
+- set(in element: integer, dimension(*), in value: class(*), dimension(*))
 - get_index(in value: class(*)): integer
 - get_last_index(in value: class(*)): integer
 - slice(in start_element: integer, in end_element: integer): list
@@ -136,4 +137,5 @@ written in UML-style syntax.
 - extend(in values: iterator)
 - concat(in val2: ordered): ordered
 - clear()
+- is_fifo(): logical
 
