@@ -20,7 +20,7 @@ The following type-hierarchy is propose, where italics indicate and abstract typ
         - [_multiset_](#multiset)
           - hash_multiset
           - tree_multiset
-      - [_abstract_map_](#abstract_map)
+      - [_dictionary_](#dictionary)
         - [_map_](#map)
           - tree_map
           - hash_map
@@ -40,7 +40,7 @@ inherited deferred methods) is provided below. If a type is not listed, it indic
 methods are inherited or implementations of deferred methods. Method signatures are
 written in UML-style syntax.
 
-###abstract_map
+###dictionary
 - keys(): array_list
 - values(): array_list
 - set(in key: class(*), in value: class(*))
@@ -59,7 +59,7 @@ written in UML-style syntax.
 - is_empty(): logical
 - is_equal(in rhs: data_set): logical
 - peek(): container
-- filter(in test: procedure): abstract_set
+- filter(in test: procedure): data_set
 - enumerate(): array_list
 - min(in comparison: procedure): container
 - max(in comparison: procedure): container
