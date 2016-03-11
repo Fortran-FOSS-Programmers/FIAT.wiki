@@ -54,7 +54,11 @@ written in UML-style syntax.
 - union(in set2: data_set): data_set
 - intersection(in set2: data_set): data_set
 - difference(in set2: data_set): data_set
-- subset(in set2: data_set): logical
+- symmetric_difference(in set2: data_set): data_set
+- is_subset(in set2: data_set): logical
+- is_proper_subset(in set2: data_set): logical
+- is_superset(in set2: data_set): logical
+- is_proper_superset(in set2: data_set): logical
 - has(in value: class(*)): logical
 - is_empty(): logical
 - is_equal(in rhs: data_set): logical
