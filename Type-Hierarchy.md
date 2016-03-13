@@ -40,25 +40,19 @@ inherited deferred methods) is provided below. If a type is not listed, it indic
 methods are inherited or implementations of deferred methods. Method signatures are
 written in UML-style syntax.
 
-###dictionary
-- keys(): array_list
-- values(): array_list
-- set(in key: class(*), in value: class(*))
-- key_type(): class(container)
-- value_type(): class(container)
-
 ###countable
 - size(): integer
 
 ###data_set
-- union(in set2: data_set): data_set
-- intersection(in set2: data_set): data_set
-- difference(in set2: data_set): data_set
-- symmetric_difference(in set2: data_set): data_set
-- is_subset(in set2: data_set): logical
-- is_proper_subset(in set2: data_set): logical
-- is_superset(in set2: data_set): logical
-- is_proper_superset(in set2: data_set): logical
+- union(in other: data_set): data_set
+- intersection(in other: data_set): data_set
+- difference(in other: data_set): data_set
+- symmetric_difference(in other: data_set): data_set
+- is_disjoint(in other: data_set): logical
+- is_subset(in other: data_set): logical
+- is_proper_subset(in other: data_set): logical
+- is_superset(in other: data_set): logical
+- is_proper_superset(in other: data_set): logical
 - has(in value: class(*)): logical
 - is_empty(): logical
 - is_equal(in rhs: data_set): logical
@@ -77,6 +71,13 @@ written in UML-style syntax.
 - popright(): container
 - peekleft(): container
 - peekright(): container
+
+###dictionary
+- keys(): array_list
+- values(): array_list
+- set(in key: class(*), in value: class(*))
+- key_type(): class(container)
+- value_type(): class(container)
 
 ###dynamic_set
 - add(in key: class(*))
