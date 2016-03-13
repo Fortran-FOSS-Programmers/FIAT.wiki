@@ -128,6 +128,7 @@ written in UML-style syntax.
 
 ###multimap
 - get(in key: class(*)): array_list
+- get_count(in key: class(*)): integer
 - remove_value(in key: class(*), in value: class(*))
 - update(in other: map)
 - update(in other: multimap)
