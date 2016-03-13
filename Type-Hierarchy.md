@@ -124,12 +124,13 @@ written in UML-style syntax.
 
 ###map
 - get(in key: class(*)): container
-- update(in map2: map)
+- update(in other: map)
 
 ###multimap
 - get(in key: class(*)): array_list
 - remove_value(in key: class(*), in value: class(*))
-- update(in map2: multimap)
+- update(in other: map)
+- update(in other: multimap)
 
 ###multiset
 - get(in key: class(*)): integer
