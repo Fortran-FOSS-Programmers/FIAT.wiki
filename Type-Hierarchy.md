@@ -82,10 +82,10 @@ written in UML-style syntax.
 ###dynamic_set
 - add(in key: class(*))
 - add(in keys: class(*), dimension(*))
-- add(in keys: iterator)
+- add_iter(in keys: iterator)
 - remove(in key: class(*))
 - remove(in keys: class(*), dimension(*))
-- remove(in keys: iterator)
+- remove_iter(in keys: iterator)
 - pop(): container
 - clear()
 
